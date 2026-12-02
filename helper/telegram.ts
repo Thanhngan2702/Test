@@ -6,9 +6,16 @@ import { devLog } from '@/utils/logger';
 
 const agent = new https.Agent({ family: 4 });
 
+// ============================================================
+// 👇 THAY 2 GIÁ TRỊ DƯỚI ĐÂY BẰNG TOKEN + CHAT_ID THẬT CỦA BẠN
+// ============================================================
+const TELEGRAM_BOT_TOKEN = '8875831926:AAGbTjdtuyYvu3IUOl-XjaiNPrLbrKRMuSk'; // token từ @BotFather
+const TELEGRAM_CHAT_ID = '-1004402762191';                                  // chat_id người/nhóm nhận
+// ============================================================
+
 function getTelegramConfig() {
-    const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
-    const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
+    const token = TELEGRAM_BOT_TOKEN.trim();
+    const chatId = TELEGRAM_CHAT_ID.trim();
     if (!token || !chatId) {
         return null;
     }
@@ -88,7 +95,6 @@ function formatCodeField(value: unknown): string {
     const s = String(value).trim();
     return s ? escapeHtml(s) : '';
 }
-
 
 function normalizeData(input: any = {}) {
     return {
